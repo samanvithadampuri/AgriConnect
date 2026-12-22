@@ -57,18 +57,18 @@ app.use((req, res) => {
     });
 });
 
-// MongoDB connection
+// MongoDB connection and server start
+const PORT = process.env.PORT || 5000;
+
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log('MongoDB Connected Successfully!');
+
+        app.listen(PORT, () => {
+            console.log(`AgriConnect server running on port ${PORT}`);
+        });
     })
     .catch((error) => {
         console.log('MongoDB Connection Failed:', error.message);
+        process.exit(1);
     });
-
-// Start server
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, () => {
-    console.log(`AgriConnect server running on port ${PORT}`);
-});
