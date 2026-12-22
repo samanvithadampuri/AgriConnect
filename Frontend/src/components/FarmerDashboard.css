@@ -1,0 +1,320 @@
+
+/* MAIN DASHBOARD */
+.farmer-dashboard {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f4f8f3;
+  font-family: Arial, sans-serif;
+}
+
+/* SIDEBAR */
+.farmer-sidebar {
+  width: 230px;
+  min-width: 230px;
+  background: #1b5e20;
+  color: white;
+  padding: 25px 15px;
+  box-sizing: border-box;
+}
+
+.farmer-sidebar h2 {
+  font-size: 22px;
+  margin-bottom: 35px;
+}
+
+/* SIDEBAR NAVIGATION */
+.farmer-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 15px;
+  width: 100%;
+}
+
+.farmer-sidebar nav a {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.farmer-sidebar nav a:hover {
+  background: #388e3c;
+}
+
+/* MAIN CONTENT */
+.farmer-main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+.dashboard-header {
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  color: #1b5e20;
+  font-size: 30px;
+}
+
+.dashboard-header p {
+  color: #555;
+  font-size: 16px;
+}
+
+/* DASHBOARD CARDS */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card h3 {
+  color: #555;
+  font-size: 17px;
+}
+
+.dashboard-card p {
+  font-size: 28px;
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+/* DASHBOARD SECTIONS */
+.dashboard-section {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-section h2 {
+  color: #1b5e20;
+  margin-bottom: 15px;
+}
+
+.dashboard-section p {
+  color: #555;
+  font-size: 15px;
+}
+
+/* BUTTON */
+.dashboard-section button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.dashboard-section button:hover {
+  background: #1b5e20;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .farmer-dashboard {
+    flex-direction: column;
+  }
+
+  .farmer-sidebar {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .farmer-sidebar h2 {
+    margin-bottom: 20px;
+  }
+
+  .farmer-sidebar nav {
+    gap: 8px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .farmer-main {
+    padding: 15px;
+  }
+}
+
+/* ADD PRODUCT FORM */
+.add-product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.add-product-form label {
+  font-weight: bold;
+  color: #333;
+}
+
+.add-product-form input,
+.add-product-form select,
+.add-product-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+.add-product-form textarea {
+  resize: vertical;
+}
+
+.add-product-form button {
+  background: #2e7d32;
+  color: white;
+  padding: 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.add-product-form button:hover {
+  background: #1b5e20;
+}
+
+/* FARMER PRODUCT LIST */
+.farmer-product-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.farmer-product-card {
+  background: #f9fff8;
+  border: 1px solid #dcebd9;
+  border-radius: 10px;
+  padding: 15px;
+  overflow-wrap: anywhere;
+}
+
+.farmer-product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.farmer-product-card h3 {
+  color: #1b5e20;
+}
+
+.farmer-product-card h4 {
+  color: #2e7d32;
+}
+
+/* RESPONSIVE PRODUCT CARDS */
+@media (max-width: 900px) {
+  .farmer-product-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .farmer-product-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* PRODUCT ACTION BUTTONS */
+.product-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.product-actions button {
+  flex: 1;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.product-actions button:hover {
+  background: #1b5e20;
+}
+
+/* DELETE BUTTON */
+.product-actions .delete-product-btn {
+  background: #d32f2f;
+}
+
+.product-actions .delete-product-btn:hover {
+  background: #b71c1c;
+}
+
+/* EDIT FORM */
+.farmer-product-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.farmer-product-card form label {
+  font-weight: bold;
+  color: #333;
+}
+
+.farmer-product-card form input,
+.farmer-product-card form select,
+.farmer-product-card form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.farmer-product-card form button {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background: #2e7d32;
+  color: white;
+  cursor: pointer;
+}
+
+.farmer-product-card form .cancel-edit-btn {
+  background: #757575;
+}
+
+.farmer-product-card form button:hover {
+  opacity: 0.9;
+}
